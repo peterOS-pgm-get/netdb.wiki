@@ -105,7 +105,7 @@ Check if a row exits with selector
 ```lua
 DBConnector:run(command: string): boolean, string|table
 ```
-Run an SQL style command
+Run an [SQL](https://github.com/peterOS-pgm-get/netdb/wiki/NetDBSQL) style command
 #### Returns
 - `successful: boolean`
 - `r: string|table` - Command return OR error message
