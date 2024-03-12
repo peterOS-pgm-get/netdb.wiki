@@ -240,7 +240,7 @@ netdb.server.splitKv(arr: any): table?, table?
 ```lua
 netdb.server.run(database: string, cmd: string): boolean, any[]|any|string
 ```
-Run SQL style command(s) on the server
+Run [SQL](https://github.com/peterOS-pgm-get/netdb/wiki/NetDBSQL) style command(s) on the server
 #### Parameters
 - `database: string` - Database name
 - `cmd: string` - SQL style command (can contain `;` for separating commands)
