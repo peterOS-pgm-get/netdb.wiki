@@ -4,13 +4,13 @@ NetDB uses an SQL type syntax for commands. It is based on MySQL, but with a few
 
 Text enclosed in `<>` is replaced with user values.
 
-Components enclosed in `[]` is optional.
+Components enclosed are `[]` is optional.
 
 Components separated by `|` are a list of options.
 
 Components inside `{}` can be repeated with `', '` separating elements (a comma followed by a space).
 
-String literals should be enclosed in `""`.
+String literal values should be enclosed in `""`.
 
 Commands can be separated by a `;`.
 
