@@ -119,7 +119,12 @@ Returns the [schema](#Schema) table for selected table
 ```sql
 DELETE FROM <table> WHERE <condition>
 ```
-Delete a table from database
+Delete a row from table
+
+ex.
+```sql
+DELETE FROM users WHERE name="user1", password="password2"
+```
 
 # `WHERE` clause
 ```sql
