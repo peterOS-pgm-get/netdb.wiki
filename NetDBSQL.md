@@ -12,6 +12,8 @@ Components inside `{}` can be repeated with `', '` separating elements (a comma 
 
 String literal values should be enclosed in `""`.
 
+Optional sections that end with `...` may be repeated without comma
+
 Commands can be separated by a `;`.
 
 # Commands
@@ -135,6 +137,32 @@ Row selector for various commands. All column/value pairs must match
 ex.
 ```sql
 SELECT * FROM users WHERE origin="*", access="*";
+```
+
+## Advanced Syntax (version >= 0.8)
+```sql
+WHERE [NOT] <column> =|>|<|>=|<=|!=|BETWEEN|IN <value> [AND|OR <column> =|>|<|>=|<=|!=|BETWEEN|IN <value> ...]
+```
+| Operator | Syntax | Description |
+|----------|--------|-------------|
+| `=` | `<column> = <value>` | Column is equal to value |
+| `<` | `<column> < <value>` | Column is less than value |
+| `>` | `<column> > <value>` | Column is greater than value |
+| `<=` | `<column> <= <value>` | Column is less than or equal to value |
+| `>=` | `<column> >= <value>` | Column is greater than or equal to value |
+| `!=` | `<column> != <value>` | Column is NOT equal to value |
+| `BETWEEN` | `<column> BETWEEN <minimum>, <maximum>` | Column is between minimum and maximum |
+| `IN` | `<column> IN {<value>}` | Column is is in value set |
+| `NOT` | `NOT <condition>` | Condition is false |
+| `AND` | `<condition1> AND <condition2>` | Condition 1 and Condition 2 are true |
+| `OR` | `<condition1> OR <condition2>` | Condition 1 or Condition 2 are true |
+
+ex.
+```sql
+SELECT * FROM users WHERE origin = "*" AND access IN "*", "netdb";
+```
+```sql
+SELECT * FROM table1 WHERE NOT value BETWEEN 0, 3;
 ```
 
 # Schema
